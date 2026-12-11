@@ -46,13 +46,19 @@ Worker → **Settings → Variables and Secrets** → **Add**，类型选 **Secr
 | `STRIPE_WEBHOOK_SECRET` | 第 3 步的 `whsec_...` |
 | `TG_BOT_TOKEN` | 机器人 token |
 | `TG_CHAT_ID` | chat_id（群的话带负号） |
+| `STRIPE_WEBHOOK_SECRET_TEST`（可选） | 测试模式回调的 `whsec_...`，见第 5 步 |
 
 保存后会自动重新部署。
 
 ### 5. 测试
-Stripe 里这个新回调的详情页 → **Send test event**（或用 Stripe CLI：`stripe trigger invoice.paid`），选 `invoice.paid`，TG 应该马上收到一条。
+Stripe 正式模式下没有「发送测试事件」按钮，用测试模式（沙盒）测：
+1. Stripe 后台切到 **测试模式 / Sandbox**，同样在 Webhooks 里加一个指向同一个 Worker 地址的回调，勾同样的事件，复制它的 `whsec_...`。
+2. Worker 里再加一个 Secret：`STRIPE_WEBHOOK_SECRET_TEST` = 这个测试回调的 `whsec_...`。
+3. 在测试模式下触发事件：Stripe 后台右下角打开 **Shell**（Workbench 里的命令行），输入 `stripe trigger invoice.paid`。
+4. TG 收到一条带 `[TEST]` 的消息就说明通了。测试回调可以留着，也可以删掉。
+
 没收到的话，在回调详情页看 Worker 返回的状态码：
-- `400 bad signature`：`STRIPE_WEBHOOK_SECRET` 填错了（要用**这个新回调**的 secret，不是引擎那个的）。
+- `400 bad signature`：secret 填错了（每个回调的 secret 都不一样，要和对应的变量名配对）。
 - `502 telegram failed`：token 或 chat_id 不对，或者你没给机器人点过 Start。Stripe 会自动重试。
 
 ## 用 wrangler 命令行部署（可选）

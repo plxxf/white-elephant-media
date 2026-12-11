@@ -16,7 +16,10 @@ export default {
 
     const body = await request.text();
     const sig = request.headers.get('stripe-signature') || '';
-    if (!(await verifyStripe(body, sig, env.STRIPE_WEBHOOK_SECRET))) {
+    // STRIPE_WEBHOOK_SECRET_TEST is optional: the secret of a test-mode endpoint, for trying it out.
+    const okSig = (await verifyStripe(body, sig, env.STRIPE_WEBHOOK_SECRET))
+      || (await verifyStripe(body, sig, env.STRIPE_WEBHOOK_SECRET_TEST));
+    if (!okSig) {
       return new Response('bad signature', { status: 400 });
     }
 
