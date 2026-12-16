@@ -244,5 +244,200 @@ ${tree(-90,H-mb-300*s,340*s)}${tree(760,H-mb-290*s,330*s,true)}
 ${foot(46,'var(--muted)')}`);
 }
 </script>
+
+<!-- ===== Expressions add-on (09–15) ===== -->
+<script>
+// Swap Ellie's eyes + mouth on a site pose, keeping all other site art unchanged.
+const D='#2a1c18';
+const EYES_SMILE='<path d="M104 78q6-7 12 0M134 78q6-7 12 0" stroke="#2a1c18" stroke-width="3" fill="none" stroke-linecap="round"/>';
+const MOUTH_SMILE='<path d="M104 103q5 8 11 2z" fill="#2a1c18"/>';
+const EYES_THINK='<circle cx="112" cy="73" r="6" fill="#2a1c18"/><circle cx="142" cy="73" r="6" fill="#2a1c18"/><circle cx="114" cy="70.5" r="2.1" fill="#fff"/><circle cx="144" cy="70.5" r="2.1" fill="#fff"/>';
+const MOUTH_THINK='<path d="M134 102q5 1 10-1" stroke="#2a1c18" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+const heartP=(x,y,k=1,c='#e8505b')=>`<path d="M${x} ${y+6*k}C${x-11*k} ${y-1*k} ${x-8*k} ${y-11*k} ${x} ${y-4*k}C${x+8*k} ${y-11*k} ${x+11*k} ${y-1*k} ${x} ${y+6*k}Z" fill="${c}"/>`;
+const starP=(x,y,r,c='#e0a33a')=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=`${(x+Math.cos(a)*rr).toFixed(2)},${(y+Math.sin(a)*rr).toFixed(2)} `}return `<polygon points="${p}" fill="${c}" stroke="${D}" stroke-width="1.4" stroke-linejoin="round"/>`};
+const openSmile=(x,y)=>`<path d="M${x-8} ${y-4}q8 13 16 0z" fill="${D}"/><path d="M${x-4} ${y+2.5}q4-3 8 0q-4 4-8 0z" fill="#f48aa0"/>`;
+// face(kind, L=[x,y], R=[x,y], M=[x,y])
+function face(kind,L,R,M){
+  const st=`stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  switch(kind){
+    case 'heart': return heartP(L[0],L[1],1.05)+heartP(R[0],R[1],1.05)+openSmile(M[0],M[1]);
+    case 'star':  return starP(L[0],L[1],10)+starP(R[0],R[1],10)+openSmile(M[0],M[1]);
+    case 'shock': return [L,R].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="${D}" stroke-width="2.4"/><circle cx="${x}" cy="${y+1}" r="3.2" fill="${D}"/>`).join('')
+                   +`<path d="M${L[0]-7} ${L[1]-15}q7-5 14 0M${R[0]-7} ${R[1]-15}q7-5 14 0" ${st} stroke-width="2.6"/>`
+                   +`<ellipse cx="${M[0]}" cy="${M[1]+1}" rx="4.5" ry="6" fill="${D}"/>`;
+    case 'smug':  return [L,R].map(([x,y])=>`<path d="M${x-7} ${y}a7 6.5 0 0 0 14 0z" fill="${D}"/><circle cx="${x+3}" cy="${y+2.4}" r="1.6" fill="#fff"/><path d="M${x-9} ${y}h18" ${st}/>`).join('')
+                   +`<path d="M${L[0]-7} ${L[1]-11}q7-3 14 1M${R[0]-7} ${R[1]-13}q7-6 14-1" ${st} stroke-width="2.6"/>`
+                   +`<path d="M${M[0]-7} ${M[1]-1}q8 6 14-4" ${st} stroke-width="2.8"/>`;
+    case 'wink':  return `<circle cx="${L[0]}" cy="${L[1]}" r="6" fill="${D}"/><circle cx="${L[0]+2}" cy="${L[1]-2.5}" r="2.1" fill="#fff"/>`
+                   +`<path d="M${R[0]-6} ${R[1]-5}l11 5-11 5" ${st}/>`+openSmile(M[0],M[1]);
+    case 'sleepy':return `<path d="M${L[0]-6} ${L[1]}q6 5 12 0M${R[0]-6} ${R[1]}q6 5 12 0" ${st}/><ellipse cx="${M[0]}" cy="${M[1]}" rx="3" ry="3.6" fill="${D}"/>`;
+  }
+}
+function faced(pose,kind){
+  let s=ART[pose];
+  if(pose==='think'){ if(!s.includes(EYES_THINK)||!s.includes(MOUTH_THINK)) throw 'think face not found';
+    return s.replace(EYES_THINK,face(kind,[112,74],[142,74],[139,103])).replace(MOUTH_THINK,''); }
+  if(!s.includes(EYES_SMILE)||!s.includes(MOUTH_SMILE)) throw pose+' face not found';
+  return s.replace(EYES_SMILE,face(kind,[110,76],[140,76],[110,105])).replace(MOUTH_SMILE,'');
+}
+const ellieF=(pose,kind,w)=>`<svg viewBox="0 0 250 215" width="${w}" height="${w*215/250}" style="overflow:visible">${faced(pose,kind)}</svg>`;
+CX.sad=.5;
+</script>
+
+<!-- 09 Expectation vs reality (site's sad pose) -->
+<script>
+{
+const w = TALL ? 1000 : 900, mb = TALL ? 160 : 130;
+pin('09-expectation-reality','cream',`
+<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
+  <ellipse cx="500" cy="${H-mb-6}" rx="540" ry="70" fill="#f1e7da"/>
+  <g opacity=".9">${sparkles(91,6,'#c9d3dc',T,H*.5,8,14)}</g>
+</svg>
+<div class="abs" style="top:${T}px">
+  <div class="eyebrow" style="color:var(--muted)">White Elephant expectations</div>
+  <div class="serif" style="font-size:96px;line-height:1.05;margin-top:30px;color:var(--muted)">Expectation:<br><span style="color:var(--ink)">the best gift.</span></div>
+  <div class="serif" style="font-size:116px;line-height:1.05;margin-top:26px;font-style:italic;color:var(--red)">Reality:</div>
+</div>
+<div style="position:absolute;left:${470-w*CX.sad}px;bottom:${mb-30}px">${ellie('sad',w)}</div>
+<div class="bubble tr" style="right:30px;bottom:${mb+w*.86*.42}px">Empty?!</div>
+${foot(46,'var(--muted)')}`);
+}
+</script>
+
+<!-- 10 Shocked (wave arm = "wait!") -->
+<script>
+{
+const w = TALL ? 1000 : 900, mb = TALL ? 170 : 140, L = 520-w*CX.wave, mh = w*215/250;
+pin('10-wait-you-stole-that','',`
+<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
+  <defs><radialGradient id="g10" cx="50%" cy="60%" r="80%"><stop offset="0" stop-color="#c4304a"/><stop offset="1" stop-color="#7d1a2b"/></radialGradient></defs>
+  <rect width="1000" height="${H}" fill="url(#g10)"/>
+  <g opacity=".14">${Array.from({length:28},(_,i)=>{const a=i*Math.PI/14;return `<path d="M500,${H-mb-mh*.62} L${500+Math.cos(a)*1600},${H-mb-mh*.62+Math.sin(a)*1600} L${500+Math.cos(a+.11)*1600},${H-mb-mh*.62+Math.sin(a+.11)*1600}Z" fill="#fff"/>`}).join('')}</g>
+  ${dots(101,90,'#ffd9de',0,H,.5)}
+  <ellipse cx="500" cy="${H-mb}" rx="560" ry="80" fill="#6c1424"/>
+</svg>
+<div class="abs" style="top:${T+10}px;color:#fbf6ef">
+  <div class="serif" style="font-size:150px;line-height:1">Wait…</div>
+  <div class="serif" style="font-size:92px;line-height:1.08;font-style:italic;color:var(--gold-l);margin-top:10px">you’re stealing<br>THAT one?!</div>
+</div>
+<div style="position:absolute;left:${L}px;bottom:${mb-34}px">${ellieF('wave','shock',w)}</div>
+${foot(48,'#fbe3e7')}`);
+}
+</script>
+
+<!-- 11 Heart eyes -->
+<script>
+{
+const w = TALL ? 1040 : 940, mb = TALL ? 150 : 120, R=rng(111);
+let hearts='';for(let i=0;i<36;i++){const x=R()*1000,y=R()*H,k=1.2+R()*2.2;hearts+=`<g opacity="${(.35+R()*.5).toFixed(2)}" transform="rotate(${(R()-.5)*40},${x},${y})">${heartP(x,y,k,R()<.5?'#fff':'#f4a7b6')}</g>`}
+pin('11-love-at-first-unwrap','',`
+<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
+  <rect width="1000" height="${H}" fill="#f9dde3"/>
+  ${hearts}
+  <ellipse cx="500" cy="${H-mb-6}" rx="540" ry="70" fill="#f3c6d0"/>
+  <g transform="translate(${500-w*CX.gift},${H-mb+24-w*.86})">${[[.62,.16,2.6],[.74,.3,1.8],[.24,.2,2.2]].map(([fx,fy,k])=>heartP(w*fx,w*.86*fy,k*2,'#e8505b')).join('')}</g>
+</svg>
+<div class="abs" style="top:${T+20}px">
+  <div class="eyebrow" style="color:var(--red)">White Elephant 2026</div>
+  <div class="serif" style="font-size:136px;line-height:1;margin-top:26px">Love at first</div>
+  <div class="serif" style="font-size:150px;line-height:1;font-style:italic;color:var(--red)">unwrap.</div>
+</div>
+<div style="position:absolute;left:${500-w*CX.gift}px;bottom:${mb-24}px">${ellieF('gift','heart',w)}</div>
+${foot(46,'#9b5562')}`);
+}
+</script>
+
+<!-- 12 Smug -->
+<script>
+{
+const w = TALL ? 1040 : 940, mb = TALL ? 170 : 140;
+pin('12-act-natural','',`
+<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
+  <defs><radialGradient id="g12" cx="50%" cy="45%" r="80%"><stop offset="0" stop-color="#2a8060"/><stop offset="1" stop-color="#174f3a"/></radialGradient></defs>
+  <rect width="1000" height="${H}" fill="url(#g12)"/>
+  ${dots(121,150,'#fff',0,H,.7)}
+  ${sparkles(122,10,'#f6d27a',0,H*.6,6,13)}
+  <ellipse cx="500" cy="${H-mb}" rx="560" ry="80" fill="#14402f"/>
+</svg>
+<div class="abs" style="top:${T+20}px;color:#fbf6ef">
+  <div class="eyebrow" style="color:var(--gold-l)">White Elephant game plan</div>
+  <div class="serif" style="font-size:150px;line-height:1;margin-top:28px">Act natural.</div>
+  <div class="serif" style="font-size:96px;line-height:1.05;font-style:italic;color:var(--gold-l);margin-top:6px">I’m here to steal.</div>
+</div>
+<div style="position:absolute;left:${500-w*CX.gift}px;bottom:${mb-30}px">${ellieF('gift','smug',w)}</div>
+${foot(50,'#d6e8de')}`);
+}
+</script>
+
+<!-- 13 Star eyes -->
+<script>
+{
+const w = TALL ? 1000 : 900, mb = TALL ? 180 : 150, R=rng(131);
+let conf='';const cc=['#b3263b','#f6d27a','#2f9a62','#fbf6ef','#5aa0d8','#f4a7b6'];
+for(let i=0;i<110;i++){const x=R()*1000,y=R()*(H*.8),c=cc[Math.floor(R()*cc.length)],r=(R()-.5)*180;conf+=R()<.5?`<rect x="${x}" y="${y}" width="${10+R()*10}" height="${5+R()*5}" rx="2" fill="${c}" transform="rotate(${r},${x},${y})"/>`:`<circle cx="${x}" cy="${y}" r="${3+R()*4}" fill="${c}"/>`}
+pin('13-best-gift-ever','',`
+<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
+  <defs><linearGradient id="g13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1411"/><stop offset="1" stop-color="#4a2f26"/></linearGradient></defs>
+  <rect width="1000" height="${H}" fill="url(#g13)"/>
+  ${conf}
+  ${sparkles(132,16,'#f6d27a',0,H*.7,6,16)}
+  <path d="M0,${H-mb-30} C250,${H-mb-90} 500,${H-mb-40} 700,${H-mb-70} C840,${H-mb-90} 930,${H-mb-60} 1000,${H-mb-70} L1000,${H} L0,${H}Z" fill="#fbf6ef"/>
+</svg>
+<div class="abs" style="top:${T+10}px;color:#fbf6ef">
+  <div class="serif" style="font-size:150px;line-height:.98">Best.<br>Gift.<br><span style="font-style:italic;color:var(--gold-l)">Ever.</span></div>
+</div>
+<div style="position:absolute;left:${520-w*CX.wave}px;bottom:${mb-46}px">${ellieF('wave','star',w)}</div>
+${foot(52,'var(--muted)')}`);
+}
+</script>
+
+<!-- 14 Wink -->
+<script>
+{
+const w = TALL ? 1040 : 940, mb = TALL ? 170 : 140;
+const stripe=y=>`<rect x="0" y="${y}" width="1000" height="34" fill="url(#cane)"/>`;
+pin('14-keep-calm-steal-on','cream',`
+<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
+  <defs><pattern id="cane" width="56" height="34" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><rect width="56" height="34" fill="#fff"/><rect width="28" height="34" fill="#b3263b"/></pattern></defs>
+  ${stripe(0)}${stripe(H-34)}
+  ${sparkles(141,8,'#e0a33a',T,H*.55,8,16)}
+  <ellipse cx="500" cy="${H-mb-6}" rx="540" ry="70" fill="#f1e7da"/>
+</svg>
+${tree(-50,H-mb-260,330)}${tree(720,H-mb-240,320,true)}
+<div class="abs" style="top:${T+30}px">
+  <div class="serif" style="font-size:146px;line-height:1">Keep calm</div>
+  <div class="serif" style="font-size:118px;line-height:1.05;font-style:italic;color:var(--red)">&amp; steal on.</div>
+  <div class="eyebrow" style="color:var(--pine);margin-top:30px">White Elephant rules</div>
+</div>
+<div style="position:absolute;left:${500-w*CX.gift}px;bottom:${mb-24}px">${ellieF('gift','wink',w)}</div>
+${foot(70,'var(--muted)')}`);
+}
+</script>
+
+<!-- 15 Sleepy (thinking pose, eyes closed) -->
+<script>
+{
+const w = TALL ? 960 : 860, mb = TALL ? 170 : 140, mh=w*215/250, ml=470-w*CX.think;
+pin('15-too-full-to-steal','',`
+<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
+  <defs><linearGradient id="g15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a3a"/><stop offset="1" stop-color="#3d4f63"/></linearGradient>
+  <radialGradient id="moon15"><stop offset=".5" stop-color="#fff3d6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1000" height="${H}" fill="url(#g15)"/>
+  ${dots(151,150,'#fff3d6',0,H,.8)}
+  ${sparkles(152,14,'#f6d27a',0,H*.6,5,12)}
+  <circle cx="820" cy="${T-40}" r="150" fill="url(#moon15)" opacity=".35"/><circle cx="820" cy="${T-40}" r="62" fill="#fff3d6"/><circle cx="845" cy="${T-58}" r="56" fill="#22344a"/>
+  <path d="M0,${H-mb-30} C250,${H-mb-90} 500,${H-mb-40} 700,${H-mb-70} C840,${H-mb-90} 930,${H-mb-60} 1000,${H-mb-70} L1000,${H} L0,${H}Z" fill="#fbf6ef"/>
+  <g font-family="DM Serif Display" fill="#fbf6ef" transform="translate(${ml+w*.66},${H-mb-mh*.86})"><text font-size="64">Z</text><text x="52" y="-50" font-size="48" opacity=".8">z</text><text x="92" y="-92" font-size="36" opacity=".6">z</text></g>
+</svg>
+<div class="abs" style="top:${T+60}px;color:#fbf6ef">
+  <div class="serif" style="font-size:112px;line-height:1.02">Too full of cookies</div>
+  <div class="serif" style="font-size:100px;line-height:1.05;font-style:italic;color:var(--gold-l)">to steal anything.</div>
+</div>
+<div style="position:absolute;left:${ml}px;bottom:${mb-40}px">${ellieF('think','sleepy',w)}</div>
+<svg viewBox="0 0 240 170" width="${TALL?300:260}" style="position:absolute;right:20px;bottom:${mb-40}px">${ART.pile}</svg>
+${foot(52,'var(--muted)')}`);
+}
+</script>
+
 </body>
 </html>
