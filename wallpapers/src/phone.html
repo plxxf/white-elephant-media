@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ellie phone wallpapers – simple & cute</title>
+<script src="ellie.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#333;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+.pin{width:1000px;position:relative;overflow:hidden;flex:none}
+.pin svg{position:absolute;left:0;top:0}
+</style>
+</head>
+<body>
+<script>
+// Simple, text-free phone wallpapers. Only Ellie's original site art and expressions.
+// Layout: top ~32% left clear for the lock-screen clock; Ellie sits in the lower middle,
+// above the bottom ~12% (flashlight/camera buttons, home bar).
+const H = Number(new URLSearchParams(location.search).get('h') || 2167);
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CX={gift:.41,pro:.42,card:.58,think:.58,wave:.6};
+// Ellie with her character centre at x, feet at y (y = bottom of the 215-high viewBox)
+const ellie=(pose,x,y,w)=>`<svg x="${x-w*CX[pose]}" y="${y-w*215/250}" width="${w}" height="${w*215/250}" viewBox="0 0 250 215" overflow="visible">${ART[pose]}</svg>`;
+const headIcon=(x,y,s,rot=0)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${s/64}) translate(-32,-36)">${ART.head}</g>`;
+const spark=(x,y,r,c='#e0a33a',o=1)=>`<path transform="translate(${x},${y}) scale(${r/10})" d="M0-10l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${c}" opacity="${o}"/>`;
+function snow(seed,n,c,o=.8,rmin=2,rmax=6,y0=0,y1=H){const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(R()*1000).toFixed(1)}" cy="${(y0+R()*(y1-y0)).toFixed(1)}" r="${(rmin+R()*(rmax-rmin)).toFixed(1)}" fill="${c}" opacity="${(o*(.45+R()*.55)).toFixed(2)}"/>`;return s}
+const grad=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1000" height="${H}" fill="url(#${id})"/>`;
+const shadow=(y,rx=230,o=.07)=>`<ellipse cx="500" cy="${y}" rx="${rx}" ry="${rx*.1}" fill="#000" opacity="${o}"/>`;
+const tree=(x,y,w,flip)=>`<svg x="${x}" y="${y}" width="${w}" height="${w*132/220}" viewBox="0 0 220 132" overflow="visible"><g ${flip?'transform="translate(220 0) scale(-1 1)"':''}>${ART.tree}</g></svg>`;
+function pin(id,inner){document.body.insertAdjacentHTML('beforeend',`<section class="pin" id="${id}" style="height:${H}px"><svg width="1000" height="${H}" viewBox="0 0 1000 ${H}">${inner}</svg></section>`)}
+const FEET = H*0.84, W = 1060;   // feet line and Ellie svg width (character ≈ 55% of screen width)
+
+// 01 cream – hugging a gift
+pin('01-cream-gift', `
+  <rect width="1000" height="${H}" fill="#fbf6ef"/>
+  ${snow(1,70,'#eadfd2',.9,3,7)}
+  ${spark(170,FEET-640,16)}${spark(820,FEET-760,22)}${spark(860,FEET-300,12)}
+  ${ellie('gift',500,FEET,W)}`);
+
+// 02 sage – waving hello
+pin('02-sage-wave', `
+  ${grad('g2','#d9e8dc','#b8d3c0')}
+  ${snow(2,110,'#ffffff',.9,2.5,7)}
+  ${ellie('wave',520,FEET,W)}`);
+
+// 03 blush pink – gift + tiny hearts
+{const R=rng(3);let hearts='';for(let i=0;i<14;i++){const x=80+R()*840,y=H*.35+R()*H*.5,k=.9+R()*1.2;
+ hearts+=`<path transform="translate(${x},${y}) scale(${k})" d="M0 6C-11-1-8-11 0-4C8-11 11-1 0 6Z" fill="#fff" opacity="${.6+R()*.4}"/>`}
+pin('03-blush-gift', `
+  ${grad('g3','#fbe6ea','#f5cdd6')}
+  ${snow(3,60,'#ffffff',.8,2,5)}
+  ${hearts}
+  ${ellie('gift',500,FEET,W)}`);}
+
+// 04 starry night – Santa suit
+pin('04-night-santa', `
+  ${grad('g4','#16223a','#33507a')}
+  ${snow(4,170,'#fff6dc',.9,1.5,4.5)}
+  ${[[150,.36,18],[840,.43,13],[110,.62,10],[900,.6,20],[300,.5,8]].map(([x,f,r])=>spark(x,H*f,r,'#f6d27a')).join('')}
+  <path d="M0,${FEET-40} C260,${FEET-110} 520,${FEET-50} 720,${FEET-80} C860,${FEET-100} 940,${FEET-70} 1000,${FEET-80} L1000,${H} L0,${H}Z" fill="#eef3f8"/>
+  ${ellie('pro',520,FEET,W)}`);
+
+// 05 red polka – holding the invitation
+pin('05-red-letter', `
+  <defs><pattern id="pd" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="9" fill="#fff" opacity=".22"/><circle cx="90" cy="90" r="9" fill="#fff" opacity=".22"/></pattern>
+  <radialGradient id="g5" cx="50%" cy="65%" r="75%"><stop offset="0" stop-color="#c63148"/><stop offset="1" stop-color="#9e1f33"/></radialGradient></defs>
+  <rect width="1000" height="${H}" fill="url(#g5)"/><rect width="1000" height="${H}" fill="url(#pd)"/>
+  ${ellie('card',500,FEET,W)}`);
+
+// 06 icy blue – thinking in the snow
+pin('06-butter-think', `
+  ${grad('g6','#fbf1dc','#f3dcb4')}
+  ${snow(6,110,'#ffffff',1,2.5,7)}
+  <path d="M0,${FEET-50} C300,${FEET-100} 650,${FEET-60} 1000,${FEET-90} L1000,${H} L0,${H}Z" fill="#fffaf2"/>
+  ${tree(-30,FEET-250,300)}${tree(760,FEET-230,280,true)}
+  ${ellie('think',500,FEET,W*.96)}`);
+
+// 07 & 08 tiny Ellie pattern (cream / pine)
+function pattern(seed,bg,giftCols){const R=rng(seed);let s=`<rect width="1000" height="${H}" fill="${bg}"/>`;const st=250;
+  for(let r=0;r*st<H+st;r++)for(let c=-1;c<6;c++){const x=c*st+(r%2?st/2:0)+60,y=r*st+70;
+    if((r+c)%2===0) s+=headIcon(x,y,140,(R()-.5)*22);
+    else{const k=giftCols[Math.floor(R()*giftCols.length)];s+=`<g transform="translate(${x},${y}) rotate(${(R()-.5)*24}) scale(1.05)"><rect x="-26" y="-16" width="52" height="40" rx="5" fill="${k[0]}"/><rect x="-30" y="-26" width="60" height="13" rx="4" fill="${k[0]}"/><rect x="-5" y="-26" width="10" height="50" fill="${k[1]}"/><path d="M0-26c-8-13-21-11-17-2 3 4 9 3 17 2zM0-26c8-13 21-11 17-2-3 4-9 3-17 2z" fill="${k[1]}"/></g>`}
+    s+=spark(x+st/2,y+st/2-20,9,'#e0a33a',.8);}
+  return s}
+pin('07-pattern-cream', pattern(7,'#fbf6ef',[['#c8213a','#f6d27a'],['#1f6b4f','#f6d27a'],['#f6d27a','#c8213a']]));
+pin('08-pattern-pine',  pattern(8,'#1f6b4f',[['#c8213a','#f6d27a'],['#fbf6ef','#c8213a'],['#f6d27a','#c8213a']]));
+
+// 09 peek-a-boo – Ellie peeking up from the bottom edge
+pin('09-peekaboo', `
+  ${grad('g9','#fbf6ef','#f6e3d6')}
+  ${snow(9,70,'#eadfd2',.9,3,7)}
+  ${spark(200,H*.5,18)}${spark(800,H*.44,24)}${spark(840,H*.6,12)}
+  ${(()=>{const w=2050,s=w/250;return `<svg x="${500-w*CX.gift}" y="${H-128*s}" width="${w}" height="${w*215/250}" viewBox="0 0 250 215" overflow="visible">${ART.gift}</svg>`})()}`);
+</script>
+</body>
+</html>
