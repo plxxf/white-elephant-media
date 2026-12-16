@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Ellie phone wallpapers – simple & cute</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@700;800&display=swap" rel="stylesheet">
 <script src="ellie.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#333;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
 .pin{width:1000px;position:relative;overflow:hidden;flex:none}
-.pin svg{position:absolute;left:0;top:0}
+.pin>svg{position:absolute;left:0;top:0}
+.say{position:absolute;left:0;right:0;text-align:center;padding:0 60px}
+.say .eb{font:800 26px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-bottom:22px}
+.say .l1{font:400 92px/1.04 "DM Serif Display",Georgia,serif}
+.say .l2{font:400 italic 80px/1.08 "DM Serif Display",Georgia,serif}
 </style>
 </head>
 <body>
@@ -27,8 +32,10 @@ function snow(seed,n,c,o=.8,rmin=2,rmax=6,y0=0,y1=H){const R=rng(seed);let s='';
 const grad=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1000" height="${H}" fill="url(#${id})"/>`;
 const shadow=(y,rx=230,o=.07)=>`<ellipse cx="500" cy="${y}" rx="${rx}" ry="${rx*.1}" fill="#000" opacity="${o}"/>`;
 const tree=(x,y,w,flip)=>`<svg x="${x}" y="${y}" width="${w}" height="${w*132/220}" viewBox="0 0 220 132" overflow="visible"><g ${flip?'transform="translate(220 0) scale(-1 1)"':''}>${ART.tree}</g></svg>`;
-function pin(id,inner){document.body.insertAdjacentHTML('beforeend',`<section class="pin" id="${id}" style="height:${H}px"><svg width="1000" height="${H}" viewBox="0 0 1000 ${H}">${inner}</svg></section>`)}
-const FEET = H*0.84, W = 1060;   // feet line and Ellie svg width (character ≈ 55% of screen width)
+const SCENES={};
+function pin(id,inner){SCENES[id]=inner;document.body.insertAdjacentHTML('beforeend',`<section class="pin" id="${id}" style="height:${H}px"><svg width="1000" height="${H}" viewBox="0 0 1000 ${H}">${inner}</svg></section>`)}
+const SHORT = H < 2000;
+const FEET = H*(SHORT?0.86:0.84), W = SHORT?900:1060;   // feet line and Ellie svg width (character ≈ 55% of screen width)
 
 // 01 cream – hugging a gift
 pin('01-cream-gift', `
@@ -90,7 +97,23 @@ pin('09-peekaboo', `
   ${grad('g9','#fbf6ef','#f6e3d6')}
   ${snow(9,70,'#eadfd2',.9,3,7)}
   ${spark(200,H*.5,18)}${spark(800,H*.44,24)}${spark(840,H*.6,12)}
-  ${(()=>{const w=2050,s=w/250;return `<svg x="${500-w*CX.gift}" y="${H-128*s}" width="${w}" height="${w*215/250}" viewBox="0 0 250 215" overflow="visible">${ART.gift}</svg>`})()}`);
+  ${(()=>{const w=SHORT?1800:2050,s=w/250;return `<svg x="${500-w*CX.gift}" y="${H-128*s}" width="${w}" height="${w*215/250}" viewBox="0 0 250 215" overflow="visible">${ART.gift}</svg>`})()}`);
+
+// ---- Text versions: short English wishes placed between the lock-screen clock and Ellie ----
+// bottom of the text block sits just above Ellie's hat; top stays below ~28% of the screen.
+const HAT = FEET - W*215/250*0.93;
+function say(id,scene,{eb='',l1,l2='',c1,c2,ce,top=null}){
+  const style = top!==null ? `top:${top}px` : `bottom:${H-HAT+70}px`;
+  document.body.insertAdjacentHTML('beforeend',`<section class="pin" id="${id}" style="height:${H}px"><svg width="1000" height="${H}" viewBox="0 0 1000 ${H}">${SCENES[scene]}</svg>
+   <div class="say" style="${style}">${eb?`<div class="eb" style="color:${ce}">${eb}</div>`:''}<div class="l1" style="color:${c1}">${l1}</div>${l2?`<div class="l2" style="color:${c2}">${l2}</div>`:''}</div></section>`);
+}
+say('10-merry-christmas','01-cream-gift',{eb:'love, Ellie',l1:'Merry Christmas',c1:'#241a17',ce:'#b3263b'});
+say('11-the-gift-you-wanted','03-blush-gift',{eb:'White Elephant wish',l1:'May you get the gift',l2:'you really wanted.',c1:'#241a17',c2:'#b3263b',ce:'#b3263b'});
+say('12-no-steals-this-year','02-sage-wave',{eb:'good luck charm',l1:'Your gift stays yours.',l2:'No steals this year.',c1:'#1d3b2e',c2:'#1f6b4f',ce:'#b3263b'});
+say('13-happy-swapping','04-night-santa',{eb:'ho ho ho',l1:'Merry Christmas',l2:'& happy swapping!',c1:'#fbf6ef',c2:'#f6d27a',ce:'#f6d27a'});
+say('14-best-gift-coming','05-red-letter',{eb:'save this for gift luck',l1:'The best gift',l2:'is coming to you.',c1:'#fbf6ef',c2:'#f6d27a',ce:'#f6d27a'});
+say('15-manifesting','06-butter-think',{eb:'White Elephant mood',l1:'Manifesting',l2:'the best gift in the pile.',c1:'#3a2a1c',c2:'#b3263b',ce:'#1f6b4f'});
+say('16-gift-luck','09-peekaboo',{eb:'Ellie is wishing you',l1:'all the gift luck',l2:'this Christmas.',c1:'#241a17',c2:'#b3263b',ce:'#b3263b',top:Math.round(H*(SHORT?0.3:0.34))});
 </script>
 </body>
 </html>

@@ -24,6 +24,22 @@ Top third is left clear for the lock-screen clock; Ellie sits in the lower middl
 | 08 | ellie-wallpaper-08-pattern-pine | Tiny Ellie + gifts pattern on green | Green Christmas Pattern Wallpaper |
 | 09 | ellie-wallpaper-09-peekaboo | Big Ellie peeking up from the bottom | Peekaboo Elephant Lock Screen |
 
+### With a short English wish (10–16)
+
+Same scenes, plus one short line placed between the lock-screen clock and Ellie.
+
+| # | File | Scene | Text | Pin title |
+|---|---|---|---|---|
+| 10 | ellie-wallpaper-10-merry-christmas | 01 cream | love, Ellie · Merry Christmas | Merry Christmas Cute Elephant Wallpaper |
+| 11 | ellie-wallpaper-11-the-gift-you-wanted | 03 blush | White Elephant wish · May you get the gift you really wanted. | White Elephant Wish Wallpaper |
+| 12 | ellie-wallpaper-12-no-steals-this-year | 02 sage | good luck charm · Your gift stays yours. No steals this year. | White Elephant Good Luck Charm Wallpaper |
+| 13 | ellie-wallpaper-13-happy-swapping | 04 night | ho ho ho · Merry Christmas & happy swapping! | Merry Christmas & Happy Swapping |
+| 14 | ellie-wallpaper-14-best-gift-coming | 05 red | save this for gift luck · The best gift is coming to you. | Save This for Gift Luck Christmas Wallpaper |
+| 15 | ellie-wallpaper-15-manifesting | 06 butter | White Elephant mood · Manifesting the best gift in the pile. | Manifesting the Best Gift Wallpaper |
+| 16 | ellie-wallpaper-16-gift-luck | 09 peekaboo | Ellie is wishing you · all the gift luck this Christmas. | Christmas Gift Luck Lock Screen |
+
+Preview with lock-screen clock: `preview-phone-text.jpg`.
+
 Pin description (adjust per pin): "Free cute Christmas phone wallpaper with Ellie the white elephant in a Santa hat. Simple, cozy lock screen for the holidays. #christmaswallpaper #cutewallpaper #iphonewallpaper #lockscreen #christmasaesthetic"
 
 Source: `src/phone.html`. Render with `node src/render.js . phone`.
