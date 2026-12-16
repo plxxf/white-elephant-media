@@ -1,25 +1,35 @@
-# White Elephant Christmas wallpapers (Pinterest set)
+# White Elephant Christmas wallpapers – Ellie edition (Pinterest set)
 
-8 phone wallpapers / Pinterest pins, 2:3 ratio.
+8 wallpapers featuring Ellie, the whiteelephantsgifts.com mascot, in the site's own palette
+(cream #fbf6ef, red #b3263b, pine #1f6b4f, gold #e0a33a) and type (DM Serif Display + Inter).
 
-- `white-elephant-*.png` — 2000×3000 high-res (phone lock screens, free downloads)
-- `jpg/white-elephant-*.jpg` — 1000×1500, the size Pinterest recommends for uploads
-- `preview-sheet.jpg` — all 8 on one sheet
-- `src/` — source (`wallpapers.html`) and renderer. Re-render with `node src/render.js . 2` (needs Playwright).
+| Folder | Size | Use |
+|---|---|---|
+| `jpg/2x3/` | 1000×1500 | Pinterest uploads (recommended pin ratio) |
+| `jpg/9x16/` | 1080×1920 | Phone wallpaper downloads, Idea Pins, Stories |
+| `2x3/`, `9x16/` | 2000×3000 / 2000×3556 PNG | High-res masters |
+| `preview-2x3.jpg`, `preview-9x16.jpg` | | Overview sheets |
 
-Link every pin to https://whiteelephantsgifts.com/how-to-play-white-elephant (or the most relevant page).
+The 9:16 versions keep the top ~15% clear for the lock-screen clock.
+
+Source: `src/wallpapers.html` (+ `src/ellie.js`, Ellie art taken from the site's SVGs with speech bubbles removed).
+Re-render with `node src/render.js . 2` (Playwright), then convert to JPG.
+
+Link each pin to https://whiteelephantsgifts.com/ (pins 03, 04 → /how-to-play-white-elephant or /white-elephant-rules; pin 05 → /white-elephant-invitation).
 
 ## Pin copy
 
-| # | File | Pin title | Description | Board |
-|---|------|-----------|-------------|-------|
-| 01 | 01-classic-red | White Elephant Gift Exchange Christmas Wallpaper | Cute white elephant in a Santa hat for your phone lock screen. Free Christmas wallpaper for White Elephant gift exchange season. #whiteelephant #christmaswallpaper #giftexchange | Christmas Wallpapers |
-| 02 | 02-how-to-play | How to Play White Elephant: 5 Simple Rules | Printable-style White Elephant rules: bring a gift, draw numbers, open or steal, 3 steals and it's frozen. Save this for your office or family Christmas party! #whiteelephantrules #christmasparty #officeparty | White Elephant Party Ideas |
-| 03 | 03-pattern-green | Steal. Swap. Repeat. White Elephant Wallpaper | Festive green pattern wallpaper with tiny white elephants and gifts. Perfect phone background for gift swap season. #whiteelephant #christmaspattern #iphonewallpaper | Christmas Wallpapers |
-| 04 | 04-minimal-strategy | "It's Not Stealing, It's Strategy" White Elephant Quote | Funny minimalist White Elephant quote wallpaper. For everyone who plans their steals in advance. #whiteelephantgift #funnychristmasquotes #minimalwallpaper | Funny Christmas Quotes |
-| 05 | 05-snowy-night | Gift Swap Season Snowy Night Wallpaper | Cozy snowy night phone wallpaper with a white elephant carrying a gift under the moon. #christmasaesthetic #winterwallpaper #whiteelephant | Christmas Wallpapers |
-| 06 | 06-retro-pink | Holly Jolly Gift Thief: Retro Pink Christmas Wallpaper | Retro pink and red Christmas wallpaper for the official gift thief of your White Elephant party. #pinkchristmas #retrochristmas #whiteelephant | Pink Christmas Aesthetic |
-| 07 | 07-gift-pile | Open Me… or Steal Me: White Elephant Gift Wallpaper | A pile of wrapped presents and the eternal White Elephant question. Fun Christmas phone background. #christmasgifts #whiteelephantgame #christmaswallpaper | White Elephant Party Ideas |
-| 08 | 08-gift-tree-sage | Merry & Mischievous Sage Green Christmas Wallpaper | Sage green Christmas tree made of stacked presents, with two mischievous white elephants. #sagegreenchristmas #christmastree #whiteelephant | Christmas Wallpapers |
+| # | File | Pin title | Description |
+|---|------|-----------|-------------|
+| 01 | 01-mine-now | "Mine Now. No Take-Backs." White Elephant Wallpaper | Meet Ellie, the white elephant who just stole the best gift at the party. Cute Christmas phone wallpaper for White Elephant gift exchange season. #whiteelephant #christmaswallpaper #giftexchange #cutewallpaper |
+| 02 | 02-let-the-swap-begin | Let the Gift Swap Begin! Cute Christmas Elephant Wallpaper | Cozy green Christmas wallpaper with Ellie the white elephant waving hello. Perfect for your White Elephant party countdown. #christmasaesthetic #iphonewallpaper #whiteelephantparty |
+| 03 | 03-how-to-play | How to Play White Elephant: 5 Easy Rules | Bring a gift, draw numbers, open or steal, 3 steals and it's locked. Save these simple White Elephant rules for your office or family Christmas party. #whiteelephantrules #officechristmasparty #christmasgames |
+| 04 | 04-open-or-steal | Open a New Gift… or Steal One? | The big White Elephant question. Funny Christmas wallpaper starring Ellie the thinking elephant. #whiteelephantgame #funnychristmas #christmaswallpaper |
+| 05 | 05-youre-invited | You're Invited: White Elephant Party | Candy-cane White Elephant party invitation with Ellie the elephant. Bring a gift, steal a gift, keep the laughs! Make your own free invitation online. #whiteelephantinvitation #christmaspartyinvite #holidayparty |
+| 06 | 06-ho-ho-hold-on | "Ho Ho… Hold On. That Gift Is Mine." | Santa Ellie is guarding her gift. Cozy night Christmas phone wallpaper with string lights and snow. #santa #christmasquotes #whiteelephant #lockscreen |
+| 07 | 07-steal-swap-laugh | Steal. Swap. Laugh. White Elephant Pattern Wallpaper | Festive green pattern with tiny Santa-hat elephants and presents. The White Elephant way. #christmaspattern #greenchristmas #whiteelephant |
+| 08 | 08-merry-swapmas | Merry Swapmas! Cute Elephant Christmas Wallpaper | Love, Ellie & the gift thieves. Three cute white elephants in Santa hats wish you a Merry Swapmas. #merrychristmas #cutechristmas #whiteelephantgift |
 
-Alt text (use for all, adjust per pin): "Illustrated Christmas phone wallpaper featuring a cute white elephant in a Santa hat holding a wrapped gift, with the text '…'."
+Suggested boards: Christmas Wallpapers · White Elephant Party Ideas · Funny Christmas Quotes · Christmas Party Invitations.
+
+Alt text: "Illustrated Christmas wallpaper of Ellie, a cute grey-blue elephant in a Santa hat, with the text '…'."
