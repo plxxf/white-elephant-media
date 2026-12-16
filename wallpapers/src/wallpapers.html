@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>White Elephant Pinterest Wallpapers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,800&family=Pacifico&family=DM+Sans:wght@500;700;800&family=Shrikhand&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+  .pin{width:1000px;height:1500px;position:relative;overflow:hidden;flex:none}
+  .pin svg.bg{position:absolute;inset:0;width:100%;height:100%}
+  .abs{position:absolute;left:0;right:0;text-align:center}
+  .url{position:absolute;bottom:42px;left:0;right:0;text-align:center;font:700 22px/1 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+</style>
+</head>
+<body>
+<script>
+/* ---------- helpers ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function flake(x,y,r,c,o=1,sw=2){
+  let s=`<g transform="translate(${x},${y})" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" opacity="${o}">`;
+  for(let i=0;i<6;i++){const a=i*60;s+=`<g transform="rotate(${a})"><line x1="0" y1="0" x2="0" y2="${-r}"/><line x1="0" y1="${-r*.55}" x2="${-r*.28}" y2="${-r*.8}"/><line x1="0" y1="${-r*.55}" x2="${r*.28}" y2="${-r*.8}"/></g>`}
+  return s+'</g>';
+}
+function snow(seed,n,c,opts={}){
+  const R=rng(seed);let s='';const {minR=2,maxR=6,flakes=0,fr=[10,22],y0=0,y1=1500}=opts;
+  for(let i=0;i<n;i++){const x=R()*1000,y=y0+R()*(y1-y0),r=minR+R()*(maxR-minR);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" opacity="${(.35+R()*.6).toFixed(2)}"/>`}
+  for(let i=0;i<flakes;i++){const x=R()*1000,y=y0+R()*(y1-y0),r=fr[0]+R()*(fr[1]-fr[0]);s+=flake(x,y,r,c,.35+R()*.5,2.2)}
+  return s;
+}
+function star(x,y,r,c,o=1){let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.42:r;p+=`${(x+Math.cos(a)*rr).toFixed(1)},${(y+Math.sin(a)*rr).toFixed(1)} `}return `<polygon points="${p}" fill="${c}" opacity="${o}"/>`}
+function sparkle(x,y,r,c,o=1){return `<path transform="translate(${x},${y})" d="M0,${-r} Q${r*.12},${-r*.12} ${r},0 Q${r*.12},${r*.12} 0,${r} Q${-r*.12},${r*.12} ${-r},0 Q${-r*.12},${-r*.12} 0,${-r}Z" fill="${c}" opacity="${o}"/>`}
+
+/* gift box: x,y = bottom-center */
+function gift(x,y,w,h,box,rib,o={}){
+  const {lid=true,bow=true,rot=0,stroke='none',sw=0,dots=null,stripes=null,tag=null}=o;
+  const l=x-w/2,t=y-h,lh=Math.max(h*.2,14),rw=Math.max(w*.14,8);
+  let s=`<g transform="rotate(${rot},${x},${y})" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round">`;
+  s+=`<rect x="${l}" y="${t}" width="${w}" height="${h}" rx="${w*.04}" fill="${box}"/>`;
+  if(dots){const R=rng(w*7+h);for(let i=0;i<w*h/900;i++){s+=`<circle cx="${l+8+R()*(w-16)}" cy="${t+lh+8+R()*(h-lh-16)}" r="${Math.max(3,w*.025)}" fill="${dots}" stroke="none"/>`}}
+  if(stripes){s+=`<g clip-path="none">`;for(let i=-h;i<w;i+=w*.16){const x1=l+i,x2=l+i+h;s+=`<line x1="${Math.max(l,x1)}" y1="${x1<l?t+(l-x1):t}" x2="${Math.min(l+w,x2)}" y2="${x2>l+w?y-(x2-(l+w)):y}" stroke="${stripes}" stroke-width="${w*.05}" stroke-linecap="butt"/>`}s+='</g>';
+    s+=`<rect x="${l}" y="${t}" width="${w}" height="${h}" rx="${w*.04}" fill="none"/>`}
+  s+=`<rect x="${x-rw/2}" y="${t}" width="${rw}" height="${h}" fill="${rib}"/>`;
+  if(lid){s+=`<rect x="${l-w*.05}" y="${t-2}" width="${w*1.1}" height="${lh}" rx="${w*.03}" fill="${box}"/><rect x="${l-w*.05}" y="${t+lh-6}" width="${w*1.1}" height="6" fill="#000" opacity=".12" stroke="none"/><rect x="${x-rw/2}" y="${t-2}" width="${rw}" height="${lh}" fill="${rib}"/>`}
+  if(bow){const b=w*.26;s+=`<path d="M${x},${t-2} C${x-b*1.2},${t-b*1.1} ${x-b*1.6},${t-b*.1} ${x},${t-2} Z" fill="${rib}"/><path d="M${x},${t-2} C${x+b*1.2},${t-b*1.1} ${x+b*1.6},${t-b*.1} ${x},${t-2} Z" fill="${rib}"/><circle cx="${x}" cy="${t-3}" r="${b*.2}" fill="${rib}"/>`}
+  if(tag){s+=`<g transform="translate(${l+w*.72},${t+lh+h*.12}) rotate(-12)"><line x1="0" y1="-14" x2="-18" y2="-30" stroke="${rib}" stroke-width="2"/><path d="M-6,-16 h${tag.w} v34 h-${tag.w} l-14,-17z" fill="${tag.bg}" stroke="none"/><text x="${tag.w/2-10}" y="7" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="${tag.c}" stroke="none">${tag.text}</text></g>`}
+  return s+'</g>';
+}
+
+/* the white elephant mascot: x,y = feet center; s = scale; facing right (flip=-1 for left) */
+function elephant(x,y,s=1,o={}){
+  const {body='#F6F2EC',shade='#DDD5CB',line='#2A2522',hat=true,hatC='#C8202F',trim='#FFFFFF',gift:g=true,giftC='#1F7A4D',ribC='#F2C14E',flip=1,cheek='#F29CA3',lw=5,trunkUp=true,scarf=null}=o;
+  let st=`stroke="${line}" stroke-width="${lw}" stroke-linejoin="round" stroke-linecap="round"`;
+  let e=`<g transform="translate(${x},${y}) scale(${s*flip},${s})">`;
+  // shadow
+  e+=`<ellipse cx="0" cy="4" rx="140" ry="14" fill="#000" opacity=".14"/>`;
+  e+=`<g transform="translate(0,-88)">`;
+  // tail
+  e+=`<path d="M-98,-8 C-122,-2 -128,20 -124,36" fill="none" ${st}/><path d="M-124,30 l-8,16 l10,-4 l4,10 l4,-16z" fill="${line}"/>`;
+  // back legs
+  e+=`<rect x="-82" y="18" width="38" height="70" rx="16" fill="${shade}" ${st}/><rect x="24" y="18" width="38" height="70" rx="16" fill="${shade}" ${st}/>`;
+  // body
+  e+=`<ellipse cx="-8" cy="0" rx="100" ry="70" fill="${body}" ${st}/>`;
+  // front legs
+  e+=`<rect x="-52" y="28" width="40" height="62" rx="16" fill="${body}" ${st}/><rect x="56" y="22" width="40" height="68" rx="16" fill="${body}" ${st}/>`;
+  e+=`<path d="M-44,84 h24 M64,84 h24" stroke="${shade}" stroke-width="4"/>`;
+  if(scarf){e+=`<path d="M30,-60 C55,-30 85,-25 112,-40 L118,-22 C88,-6 50,-10 22,-42z" fill="${scarf}" ${st}/><path d="M48,-30 l-8,48 l22,2 l2,-44z" fill="${scarf}" ${st}/>`}
+  // head group
+  e+=`<g transform="translate(84,-58)">`;
+  // trunk
+  if(trunkUp){
+    e+=`<path d="M38,4 C66,18 92,8 98,-22 C101,-38 96,-56 104,-70" fill="none" stroke="${line}" stroke-width="${30+lw*2}" stroke-linecap="round"/><path d="M38,4 C66,18 92,8 98,-22 C101,-38 96,-56 104,-70" fill="none" stroke="${body}" stroke-width="30" stroke-linecap="round"/>`;
+    e+=`<path d="M70,4 q4,-6 2,-12 M88,-14 q6,-2 7,-8 M94,-40 q6,0 9,-4" fill="none" stroke="${shade}" stroke-width="4"/>`;
+  } else {
+    e+=`<path d="M38,4 C70,14 86,40 78,72 C76,82 88,88 94,78" fill="none" stroke="${line}" stroke-width="${30+lw*2}" stroke-linecap="round"/><path d="M38,4 C70,14 86,40 78,72 C76,82 88,88 94,78" fill="none" stroke="${body}" stroke-width="30" stroke-linecap="round"/>`;
+  }
+  // head
+  e+=`<circle cx="0" cy="0" r="60" fill="${body}" ${st}/>`;
+  // tusk
+  e+=`<path d="M30,30 C40,44 54,46 62,40 C52,38 44,32 40,24z" fill="#FFFDF8" ${st} stroke-width="${lw*.7}"/>`;
+  // ear
+  e+=`<path d="M-18,-46 C-70,-60 -86,0 -62,30 C-48,48 -20,40 -10,22 C-2,6 -6,-30 -18,-46z" fill="${body}" ${st}/><path d="M-22,-32 C-58,-40 -68,0 -54,20 C-44,32 -26,28 -20,14 C-14,0 -16,-20 -22,-32z" fill="${cheek}" opacity=".45"/>`;
+  // eye + cheek
+  e+=`<ellipse cx="22" cy="-8" rx="6.5" ry="9" fill="${line}"/><circle cx="24" cy="-11" r="2.5" fill="#fff"/><path d="M12,-26 q10,-6 20,0" fill="none" stroke="${line}" stroke-width="3.5" stroke-linecap="round"/>`;
+  e+=`<ellipse cx="32" cy="14" rx="11" ry="7" fill="${cheek}" opacity=".7"/>`;
+  e+=`<path d="M20,30 q8,8 16,2" fill="none" stroke="${line}" stroke-width="3.5" stroke-linecap="round"/>`;
+  // hat
+  if(hat){
+    e+=`<path d="M-44,-38 C-40,-90 -10,-122 -70,-138 C-20,-140 30,-110 44,-46z" fill="${hatC}" ${st}/>`;
+    e+=`<path d="M-56,-44 C-20,-62 24,-62 56,-40 L50,-20 C20,-40 -20,-40 -52,-24z" fill="${trim}" ${st}/>`;
+    e+=`<circle cx="-74" cy="-136" r="17" fill="${trim}" ${st}/>`;
+  }
+  e+=`</g>`;
+  // gift on trunk
+  if(g&&trunkUp){e+=`<g transform="translate(190,-128)">`+gift(0,0,64,52,giftC,ribC,{stroke:line,sw:lw*.8})+`</g>`}
+  e+=`</g></g>`;
+  return e;
+}
+
+function pin(id,inner){document.body.insertAdjacentHTML('beforeend',`<section class="pin" id="${id}">${inner}</section>`)}
+const URL_TXT='whiteelephantsgifts.com';
+</script>
+
+<!-- 01 CLASSIC RED -->
+<script>
+pin('01-classic-red',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <defs><radialGradient id="g1" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#D02C36"/><stop offset="1" stop-color="#7E0F19"/></radialGradient></defs>
+  <rect width="1000" height="1500" fill="url(#g1)"/>
+  ${snow(11,140,'#FFE9E2',{minR:1.5,maxR:5,flakes:14,fr:[12,26]})}
+  <path d="M0,1230 C220,1170 380,1215 520,1190 C700,1160 840,1200 1000,1170 L1000,1500 L0,1500Z" fill="#FBF4EC"/>
+  <path d="M0,1290 C240,1250 420,1290 600,1262 C760,1240 880,1268 1000,1250 L1000,1500 L0,1500Z" fill="#EFE4D6"/>
+  ${gift(180,1235,150,120,'#1F7A4D','#F2C14E',{stroke:'#2A2522',sw:4,rot:-4})}
+  ${gift(300,1250,92,78,'#F2C14E','#C8202F',{stroke:'#2A2522',sw:4,rot:6})}
+  ${gift(830,1222,130,150,'#FBF4EC','#1F7A4D',{stroke:'#2A2522',sw:4,rot:3,dots:'#C8202F'})}
+  ${elephant(540,1238,1.55)}
+</svg>
+<div class="abs" style="top:330px;color:#FFF6EC">
+  <div style="font:400 64px/1 'Pacifico';color:#F2C14E;transform:rotate(-4deg);margin-bottom:6px">the</div>
+  <div style="font:900 150px/.88 'Fraunces';letter-spacing:-.02em">WHITE<br>ELEPHANT</div>
+  <div style="font:700 30px/1 'DM Sans';letter-spacing:.42em;margin-top:30px;text-transform:uppercase">gift exchange</div>
+</div>
+<div class="url" style="color:#7E0F19">${URL_TXT}</div>`);
+</script>
+
+<!-- 02 HOW TO PLAY RULES -->
+<script>
+{
+const steps=[
+ ['Bring one wrapped gift','Set a price limit everyone agrees on.'],
+ ['Draw numbers','Your number is your turn order.'],
+ ['Open or steal','Unwrap a new gift, or steal one already opened.'],
+ ['Stolen? Choose again','Open a new gift or steal from someone else.'],
+ ['3 steals and it’s frozen','Last gift opened? Player #1 gets a final swap.']
+];
+const icons=[
+ g=>gift(0,30,56,44,'#C8202F','#F2C14E',{stroke:'#23412F',sw:3}),
+ g=>`<rect x="-26" y="-22" width="52" height="56" rx="8" fill="#FFF" stroke="#23412F" stroke-width="3"/><text x="0" y="22" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="38" fill="#C8202F">7</text>`,
+ g=>gift(0,30,56,44,'#1F7A4D','#F2C14E',{stroke:'#23412F',sw:3,lid:false,bow:false})+`<path d="M-30,-16 l22,-26 l10,14z" fill="#1F7A4D" stroke="#23412F" stroke-width="3" stroke-linejoin="round"/>`,
+ g=>`<path d="M-26,-6 a26,26 0 1 1 6,26" fill="none" stroke="#23412F" stroke-width="5" stroke-linecap="round"/><path d="M-34,-14 l8,12 l12,-10" fill="none" stroke="#23412F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ g=>flake(0,4,30,'#2E7FB8',1,4.5)
+];
+let rows='';
+steps.forEach((s,i)=>{rows+=`
+ <div style="display:flex;align-items:center;gap:30px;background:#FFFDF8;border:3px solid #23412F;border-radius:26px;padding:22px 30px;box-shadow:8px 8px 0 #23412F">
+  <div style="flex:none;width:78px;height:78px;border-radius:50%;background:${i%2?'#1F7A4D':'#C8202F'};color:#FFF;font:900 44px/78px 'Fraunces';text-align:center">${i+1}</div>
+  <div style="flex:1;text-align:left">
+   <div style="font:800 36px/1.1 'DM Sans';color:#23412F">${s[0]}</div>
+   <div style="font:500 26px/1.3 'DM Sans';color:#5B6B5F;margin-top:6px">${s[1]}</div>
+  </div>
+  <svg width="90" height="90" viewBox="-45 -45 90 90" style="flex:none">${icons[i]()}</svg>
+ </div>`});
+pin('02-how-to-play',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#F7EFE3"/>
+  <g opacity=".5">${snow(22,60,'#E2D2BC',{minR:2,maxR:5,flakes:10,fr:[10,18]})}</g>
+  <rect x="0" y="0" width="1000" height="26" fill="#C8202F"/>
+  <g fill="#1F7A4D">${Array.from({length:21},(_,i)=>`<rect x="${i*50-10}" y="0" width="24" height="26" transform="skewX(-25)"/>`).join('')}</g>
+</svg>
+<div class="abs" style="top:120px;padding:0 70px">
+  <div style="font:400 58px/1 'Pacifico';color:#C8202F">How to play</div>
+  <div style="font:900 104px/.95 'Fraunces';color:#23412F;letter-spacing:-.02em;margin-top:10px">White Elephant</div>
+  <div style="display:flex;flex-direction:column;gap:26px;margin-top:56px">${rows}</div>
+</div>
+<svg style="position:absolute;left:0;bottom:0" width="1000" height="260" viewBox="0 1240 1000 260">${elephant(170,1470,.78,{gift:false,trunkUp:false})}${gift(330,1468,90,74,'#C8202F','#F2C14E',{stroke:'#2A2522',sw:4,rot:-6})}</svg>
+<div class="url" style="color:#23412F;left:auto;right:70px;bottom:70px;text-align:right">${URL_TXT}</div>`);
+}
+</script>
+
+<!-- 03 PATTERN GREEN -->
+<script>
+{
+let pat='';const R=rng(33);
+for(let r=0;r<9;r++)for(let c=0;c<5;c++){
+  const x=c*220+(r%2?110:0)-20,y=r*180+40;
+  if(Math.hypot(x-500,y+40-760)<380) continue;
+  if(y>1250&&Math.abs(x-500)<330) continue;
+  if(r%2===c%2) pat+=`<g transform="translate(${x},${y}) scale(.32)">${elephant(0,120,1,{line:'#0E3A26',body:'#F6F2EC',shade:'#CFE0D2',lw:7,giftC:'#C8202F',ribC:'#F6F2EC'})}</g>`;
+  else pat+=gift(x,y+60,70,58,['#C8202F','#F2C14E','#F6F2EC'][Math.floor(R()*3)],'#0E3A26',{rot:(R()-.5)*24,stroke:'#0E3A26',sw:4});
+}
+for(let i=0;i<40;i++){const sx=R()*1000,sy=R()*1500;if(Math.hypot(sx-500,sy-760)>320)pat+=sparkle(sx,sy,6+R()*8,'#F2C14E',.8)}
+pin('03-pattern-green',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#175C3B"/>
+  ${pat}
+  <g transform="translate(500,760)">
+    <circle r="300" fill="#F6F2EC" stroke="#0E3A26" stroke-width="8"/>
+    <circle r="272" fill="none" stroke="#C8202F" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round"/>
+  </g>
+</svg>
+<div class="abs" style="top:548px;color:#0E3A26">
+  <div style="font:700 22px/1 'DM Sans';letter-spacing:.34em;color:#C8202F">WHITE ELEPHANT</div>
+  <div style="font:900 112px/.92 'Fraunces';margin-top:26px">Steal.<br>Swap.<br><span style="font-style:italic;color:#C8202F">Repeat.</span></div>
+</div>
+<div class="url" style="color:#F6F2EC">${URL_TXT}</div>`);
+}
+</script>
+
+<!-- 04 MINIMAL QUOTE -->
+<script>
+pin('04-minimal-strategy',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#F3ECE2"/>
+  <circle cx="500" cy="1040" r="330" fill="#E8DCCB"/>
+  ${elephant(470,1200,1.6,{body:'#FFFCF7',shade:'#EADFD0',line:'#3A2F2A',hatC:'#B8323A',giftC:'#B8323A',ribC:'#E9B949',lw:4.5})}
+  ${sparkle(250,880,18,'#E9B949')}${sparkle(820,640,24,'#E9B949')}${sparkle(820,1080,12,'#B8323A')}
+</svg>
+<div class="abs" style="top:300px;color:#3A2F2A;padding:0 90px">
+  <div style="font:600 italic 92px/1.02 'Fraunces';letter-spacing:-.01em">It’s not stealing.</div>
+  <div style="font:400 84px/1.1 'Pacifico';color:#B8323A;margin-top:18px">it’s strategy.</div>
+  <div style="width:80px;height:4px;background:#3A2F2A;margin:40px auto 0;border-radius:4px"></div>
+  <div style="font:700 24px/1 'DM Sans';letter-spacing:.36em;margin-top:28px">WHITE ELEPHANT SEASON</div>
+</div>
+<div class="url" style="color:#3A2F2A">${URL_TXT}</div>`);
+</script>
+
+<!-- 05 SNOWY NIGHT -->
+<script>
+{
+const R=rng(55);let trees='';
+[[90,1150,1.2],[210,1120,.9],[860,1140,1.3],[760,1170,.8],[950,1120,.7]].forEach(([x,y,s])=>{
+  trees+=`<g transform="translate(${x},${y}) scale(${s})"><path d="M0,-170 L60,-60 L32,-60 L80,20 L-80,20 L-32,-60 L-60,-60Z" fill="#0F2E3E"/><rect x="-10" y="20" width="20" height="24" fill="#0F2E3E"/></g>`});
+pin('05-snowy-night',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1B33"/><stop offset=".7" stop-color="#1C3C66"/><stop offset="1" stop-color="#2F5C8A"/></linearGradient>
+  <radialGradient id="moon"><stop offset=".55" stop-color="#FFF4D6"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1000" height="1500" fill="url(#g5)"/>
+  <circle cx="780" cy="300" r="190" fill="url(#moon)" opacity=".35"/><circle cx="780" cy="300" r="96" fill="#FFF4D6"/><circle cx="752" cy="282" r="16" fill="#F0E2B8"/><circle cx="806" cy="330" r="10" fill="#F0E2B8"/>
+  ${Array.from({length:40},()=>sparkle(R()*1000,R()*800,2+R()*6,'#FFF4D6',.4+R()*.6)).join('')}
+  ${trees}
+  <path d="M0,1180 C200,1120 380,1160 520,1150 C700,1135 860,1120 1000,1140 L1000,1500 L0,1500Z" fill="#DCE8F5"/>
+  <path d="M0,1270 C260,1230 480,1260 640,1240 C800,1222 900,1240 1000,1230 L1000,1500 L0,1500Z" fill="#F4F8FC"/>
+  ${elephant(470,1300,1.35,{body:'#F7F7F4',shade:'#D6DEE8',line:'#152A44',scarf:'#C8202F',giftC:'#F2C14E',ribC:'#C8202F'})}
+  ${snow(77,170,'#FFFFFF',{minR:1.5,maxR:5.5,flakes:12,fr:[10,22]})}
+</svg>
+<div class="abs" style="top:470px;color:#FFF4D6">
+  <div style="font:700 26px/1 'DM Sans';letter-spacing:.42em;opacity:.85">IT’S OFFICIALLY</div>
+  <div style="font:400 120px/1.3 'Pacifico';margin-top:10px;text-shadow:0 6px 30px rgba(0,0,0,.35)">Gift Swap</div>
+  <div style="font:900 104px/1 'Fraunces';letter-spacing:.12em;margin-top:18px">SEASON</div>
+</div>
+<div class="url" style="color:#152A44">${URL_TXT}</div>`);
+}
+</script>
+
+<!-- 06 RETRO PINK -->
+<script>
+{
+let rays='';for(let i=0;i<24;i++){rays+=`<path d="M500,760 L${500+Math.cos(i*Math.PI/12)*1400},${760+Math.sin(i*Math.PI/12)*1400} L${500+Math.cos((i+.5)*Math.PI/12)*1400},${760+Math.sin((i+.5)*Math.PI/12)*1400}Z" fill="#F7B7C4"/>`}
+pin('06-retro-pink',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#FAD0D8"/>
+  ${rays}
+  ${star(150,330,34,'#D7263D')}${star(860,420,26,'#1F7A4D')}${star(120,1000,22,'#1F7A4D')}${star(880,960,36,'#D7263D')}
+  ${sparkle(230,520,16,'#FFF')}${sparkle(800,610,22,'#FFF')}${sparkle(840,250,14,'#FFF')}
+  <ellipse cx="500" cy="1330" rx="470" ry="90" fill="#D7263D"/>
+  ${gift(250,1320,140,120,'#1F7A4D','#FAD0D8',{stroke:'#3B0D16',sw:5,stripes:'#2A9963',rot:-5})}
+  ${gift(780,1330,150,170,'#FFF6F0','#D7263D',{stroke:'#3B0D16',sw:5,dots:'#1F7A4D',rot:4})}
+  ${elephant(520,1340,1.4,{line:'#3B0D16',body:'#FFF6F0',shade:'#F4D5D9',hatC:'#D7263D',giftC:'#D7263D',ribC:'#FFF6F0',cheek:'#F2768A'})}
+</svg>
+<div class="abs" style="top:330px;color:#D7263D">
+  <div style="font:400 116px/.95 'Shrikhand';text-shadow:6px 6px 0 #3B0D16;transform:rotate(-5deg)">Holly Jolly</div>
+  <div style="font:400 140px/1 'Shrikhand';color:#1F7A4D;text-shadow:6px 6px 0 #3B0D16;transform:rotate(-5deg);margin-top:4px">Gift Thief</div>
+  <div style="display:inline-block;margin-top:50px;background:#3B0D16;color:#FAD0D8;font:800 26px/1 'DM Sans';letter-spacing:.3em;padding:16px 26px;border-radius:40px">WHITE ELEPHANT 2026</div>
+</div>
+<div class="url" style="color:#3B0D16">${URL_TXT}</div>`);
+}
+</script>
+
+<!-- 07 GIFT PILE OVERHEAD -->
+<script>
+{
+const R=rng(707);let pile='';
+const cols=[['#C8202F','#F2C14E'],['#1F7A4D','#F6F2EC'],['#F2C14E','#C8202F'],['#F6F2EC','#1F7A4D'],['#2E7FB8','#F6F2EC'],['#E7A1B0','#C8202F']];
+const deco=[null,'dots','stripes'];
+for(let r=0;r<8;r++)for(let c=0;c<6;c++){
+  const x=c*190+(r%2?95:0)-40+R()*30,y=r*200+150+R()*30,w=130+R()*50,h=110+R()*50,k=cols[Math.floor(R()*cols.length)],d=deco[Math.floor(R()*3)];
+  if(y>520&&y<1060&&x>170&&x<830) continue;
+  const o={rot:(R()-.5)*30,stroke:'#2A2522',sw:4};if(d==='dots')o.dots=k[1];if(d==='stripes')o.stripes=k[1];
+  pile+=gift(x,y,w,h,k[0],k[1],o);
+}
+pin('07-gift-pile',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#9E1B26"/>
+  ${pile}
+  <g transform="translate(500,800) rotate(-3)">
+    <rect x="-330" y="-270" width="660" height="560" rx="28" fill="#FFFDF8" stroke="#2A2522" stroke-width="6"/>
+    <circle cx="-280" cy="-220" r="16" fill="#9E1B26" stroke="#2A2522" stroke-width="4"/>
+    <path d="M-280,-236 C-300,-330 -200,-360 -150,-300" fill="none" stroke="#F2C14E" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>
+<div class="abs" style="top:580px;color:#2A2522;transform:rotate(-3deg)">
+  <div style="font:700 60px/1 'Caveat';color:#9E1B26">to: whoever draws #1</div>
+  <div style="font:900 118px/.92 'Fraunces';margin-top:22px;letter-spacing:-.02em">Open me…</div>
+  <div style="font:400 92px/1.1 'Pacifico';color:#1F7A4D;margin-top:10px">or steal me</div>
+  <div style="font:700 44px/1 'Caveat';color:#5B514A;margin-top:24px">— love, the white elephant</div>
+</div>
+<div class="url" style="color:#FFFDF8;opacity:.9;background:#9E1B26;left:280px;right:280px;padding:12px 0;border-radius:30px">${URL_TXT}</div>`);
+}
+</script>
+
+<!-- 08 GIFT TREE SAGE -->
+<script>
+{
+// tree made from stacked gifts
+const tiers=[[1,90],[2,110],[3,120],[4,128]];
+const cols=['#C8202F','#F2C14E','#F6F2EC','#B5462F','#E7A1B0','#2E6B4A'];
+let tree='',ci=0,y=1280;
+const rowsDef=[[4,128,112],[3,128,108],[3,108,100],[2,108,96],[1,100,92]];
+rowsDef.forEach(([n,w,h],ri)=>{
+  const total=n*w+(n-1)*6,x0=500-total/2+w/2;
+  for(let i=0;i<n;i++){tree+=gift(x0+i*(w+6),y,w-4,h-22,cols[(ci++)%cols.length],ci%2?'#2E6B4A':'#C8202F',{stroke:'#22382B',sw:4,bow:ri===rowsDef.length-1,lid:true,dots:ci%3===0?'#FFFFFF':null})}
+  y-=h;
+});
+pin('08-gift-tree-sage',`
+<svg class="bg" viewBox="0 0 1000 1500">
+  <rect width="1000" height="1500" fill="#A9BFA8"/>
+  <g opacity=".55">${snow(88,110,'#F3F6EE',{minR:2,maxR:6,flakes:8,fr:[10,20]})}</g>
+  <rect x="0" y="1280" width="1000" height="220" fill="#E9E2D4"/>
+  <rect x="0" y="1280" width="1000" height="10" fill="#22382B" opacity=".15"/>
+  ${tree}
+  ${star(500,y-60,52,'#F2C14E')}
+  ${elephant(830,1330,.8,{line:'#22382B',gift:false,trunkUp:false,scarf:'#2E6B4A',hat:true})}
+  ${elephant(200,1330,.72,{line:'#22382B',gift:true,flip:-1,hatC:'#2E6B4A',giftC:'#C8202F',ribC:'#F2C14E'})}
+</svg>
+<div class="abs" style="top:150px;color:#22382B">
+  <div style="font:700 26px/1 'DM Sans';letter-spacing:.42em">WHITE ELEPHANT PARTY</div>
+  <div style="font:900 104px/.95 'Fraunces';margin-top:22px;letter-spacing:-.02em">Merry &amp;</div>
+  <div style="font:600 italic 104px/1 'Fraunces';color:#B5262F">Mischievous</div>
+</div>
+<div class="url" style="color:#22382B">${URL_TXT}</div>`);
+}
+</script>
+</body>
+</html>
