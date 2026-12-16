@@ -2,248 +2,108 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>White Elephant wallpapers – Ellie</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>Ellie Christmas phone wallpapers</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@700;800&display=swap" rel="stylesheet">
 <script src="ellie.js"></script>
 <style>
-:root{--bg:#fbf6ef;--card:#fff;--tint:#f6ede2;--ink:#241a17;--muted:#6b5a52;--night:#2a1c18;--red:#b3263b;--red-d:#931c2f;--red-dd:#7d1a2b;--pine:#1f6b4f;--gold:#e0a33a;--gold-l:#f6d27a;--line:#eadfd2;
-  --serif:"DM Serif Display",Georgia,serif;--sans:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#333;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
-.pin{width:1000px;position:relative;overflow:hidden;flex:none;font-family:var(--sans);color:var(--ink)}
-.pin>svg.layer{position:absolute;left:0;top:0;width:1000px}
-.cream{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23e9dccb' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 22v16M22 30h16M24 24l12 12M36 24L24 36'/%3E%3Cpath d='M118 104v12M112 110h12M114 106l8 8M122 106l-8 8'/%3E%3C/g%3E%3Cg fill='%23ece2d4'%3E%3Ccircle cx='86' cy='46' r='2'/%3E%3Ccircle cx='46' cy='126' r='2.5'/%3E%3Ccircle cx='144' cy='20' r='1.6'/%3E%3C/g%3E%3C/svg%3E");background-size:280px}
-.abs{position:absolute;left:0;right:0;text-align:center}
-.eyebrow{font:800 24px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase}
-.serif{font-family:var(--serif);font-weight:400}
-.bubble{position:absolute;background:#fff;border:3px solid var(--line);border-radius:30px;padding:20px 34px;font:800 44px/1 var(--sans);color:var(--red);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.bubble::after{content:"";position:absolute;bottom:-26px;width:34px;height:30px;background:#fff;border:3px solid var(--line);border-top:none;border-left:none;clip-path:polygon(0 0,100% 0,100% 100%);}
-.bubble.tl::after{left:44px;transform:skewX(-18deg)}
-.bubble.tr::after{right:44px;transform:scaleX(-1) skewX(-18deg)}
-.foot{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font:700 22px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
-.foot svg{width:38px;height:38px}
-.step{display:flex;align-items:center;gap:26px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px 28px;box-shadow:0 8px 24px rgba(0,0,0,.06);text-align:left}
-.step b{flex:none;width:70px;height:70px;border-radius:50%;background:var(--tint);color:var(--red);font:400 40px/70px var(--serif);text-align:center}
-.step h3{font:800 33px/1.15 var(--sans);color:var(--ink)}
-.step p{font:500 24px/1.35 var(--sans);color:var(--muted);margin-top:4px}
+.pin{width:1000px;position:relative;overflow:hidden;flex:none}
+.pin>svg{position:absolute;left:0;top:0}
+.say{position:absolute;left:0;right:0;text-align:center;padding:0 60px}
+.say .eb{font:800 26px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-bottom:22px}
+.say .l1{font:400 92px/1.04 "DM Serif Display",Georgia,serif}
+.say .l2{font:400 italic 80px/1.08 "DM Serif Display",Georgia,serif}
 </style>
 </head>
 <body>
 <script>
-const H = Number(new URLSearchParams(location.search).get('h') || 1500);
-const TALL = H > 1600;
+// Simple, text-free phone wallpapers. Only Ellie's original site art and expressions.
+// Layout: top ~32% left clear for the lock-screen clock; Ellie sits in the lower middle,
+// above the bottom ~12% (flashlight/camera buttons, home bar).
+const H = Number(new URLSearchParams(location.search).get('h') || 2167);
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-// Ellie: pose from site art; w = rendered width; viewBox 250x215 (character spans ~x60-190)
-const ellie=(pose,w,style='')=>`<svg viewBox="0 0 250 215" width="${w}" height="${w*215/250}" style="overflow:visible;${style}">${ART[pose]}</svg>`;
-const CX={gift:.41,pro:.42,card:.58,think:.58,thinkQ:.58,wave:.6,read:.5};
-const head=(s,style='')=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" style="${style}">${ART.head}</svg>`;
-const sparkle=(x,y,r,c='#e0a33a',o=1)=>`<path transform="translate(${x},${y}) scale(${r/10})" d="M0-10l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${c}" opacity="${o}"/>`;
-function sparkles(seed,n,c,y0,y1,rmin=6,rmax=16,o=1){const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=sparkle(R()*1000,y0+R()*(y1-y0),rmin+R()*(rmax-rmin),c,o*(.5+R()*.5));return s}
-function dots(seed,n,c,y0,y1,o=.7){const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(R()*1000).toFixed(1)}" cy="${(y0+R()*(y1-y0)).toFixed(1)}" r="${(1.5+R()*3.5).toFixed(1)}" fill="${c}" opacity="${(o*(.4+R()*.6)).toFixed(2)}"/>`;return s}
-// drooping string lights like the site garland
-function garland(y,sag=46,cols=['#b3263b','#f6d27a','#1f6b4f','#f6d27a'],wire='rgba(47,125,79,.6)'){
-  let s='',k=0;const seg=250;
-  for(let x0=-seg/2;x0<1000;x0+=seg){
-    s+=`<path d="M${x0},${y} Q${x0+seg/2},${y+sag*2} ${x0+seg},${y}" fill="none" stroke="${wire}" stroke-width="3"/>`;
-    for(let t=.12;t<.95;t+=.19){const bx=x0+seg*t,by=y+2*sag*t*(1-t)*2*0.5*2;const c=cols[k++%cols.length];
-      s+=`<rect x="${bx-4}" y="${by-2}" width="8" height="9" rx="2" fill="#7b6a5e"/><ellipse cx="${bx}" cy="${by+16}" rx="9" ry="13" fill="${c}"/><ellipse cx="${bx-3}" cy="${by+11}" rx="2.6" ry="4" fill="#fff" opacity=".55"/>`}
-  }
-  return s;
-}
-const tree=(x,y,w,flip=false)=>`<svg viewBox="0 0 220 132" width="${w}" style="position:absolute;left:${x}px;top:${y}px;${flip?'transform:scaleX(-1)':''}">${ART.tree}</svg>`;
-const foot=(bottom,color,iconBg=null)=>`<div class="foot" style="bottom:${bottom}px;color:${color}">${head(38)}whiteelephantsgifts.com</div>`;
-function pin(id,cls,inner){document.body.insertAdjacentHTML('beforeend',`<section class="pin ${cls}" id="${id}" style="height:${H}px">${inner}</section>`)}
-const T = TALL ? 300 : 150;   // top of the title block (leaves room for the lock-screen clock on 9:16)
-</script>
+const CX={gift:.41,pro:.42,card:.58,think:.58,wave:.6};
+// Ellie with her character centre at x, feet at y (y = bottom of the 215-high viewBox)
+const ellie=(pose,x,y,w)=>`<svg x="${x-w*CX[pose]}" y="${y-w*215/250}" width="${w}" height="${w*215/250}" viewBox="0 0 250 215" overflow="visible">${ART[pose]}</svg>`;
+const headIcon=(x,y,s,rot=0)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${s/64}) translate(-32,-36)">${ART.head}</g>`;
+const spark=(x,y,r,c='#e0a33a',o=1)=>`<path transform="translate(${x},${y}) scale(${r/10})" d="M0-10l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="${c}" opacity="${o}"/>`;
+function snow(seed,n,c,o=.8,rmin=2,rmax=6,y0=0,y1=H){const R=rng(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(R()*1000).toFixed(1)}" cy="${(y0+R()*(y1-y0)).toFixed(1)}" r="${(rmin+R()*(rmax-rmin)).toFixed(1)}" fill="${c}" opacity="${(o*(.45+R()*.55)).toFixed(2)}"/>`;return s}
+const grad=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1000" height="${H}" fill="url(#${id})"/>`;
+const shadow=(y,rx=230,o=.07)=>`<ellipse cx="500" cy="${y}" rx="${rx}" ry="${rx*.1}" fill="#000" opacity="${o}"/>`;
+const tree=(x,y,w,flip)=>`<svg x="${x}" y="${y}" width="${w}" height="${w*132/220}" viewBox="0 0 220 132" overflow="visible"><g ${flip?'transform="translate(220 0) scale(-1 1)"':''}>${ART.tree}</g></svg>`;
+const SCENES={};
+function pin(id,inner){SCENES[id]=inner}  // scene only; wallpapers are output by say() below
+const SHORT = H < 2000;
+const FEET = H*(SHORT?0.86:0.84), W = SHORT?900:1060;   // feet line and Ellie svg width (character ≈ 55% of screen width)
 
-<!-- 01 Mine now (cream, gift pose) -->
-<script>
-{
-const w = TALL ? 1060 : 960, mb = TALL ? 150 : 120;
-pin('01-mine-now','cream',`
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
-  ${garland(TALL?150:-10)}
-  <ellipse cx="500" cy="${H-mb-8}" rx="520" ry="70" fill="#f1e7da"/>
-</svg>
-${tree(-40,H-mb-250,330)}${tree(720,H-mb-230,320,true)}
-<div class="abs" style="top:${T+20}px">
-  <div class="eyebrow" style="color:var(--red)">White Elephant season</div>
-  <div class="serif" style="font-size:150px;line-height:1;margin-top:26px">Mine now.</div>
-  <div class="serif" style="font-size:92px;line-height:1.05;font-style:italic;color:var(--red)">No take-backs.</div>
-</div>
-<div style="position:absolute;left:${500-w*CX.gift}px;bottom:${mb-24}px">${ellie('gift',w)}</div>
-${foot(46,'var(--muted)')}`);
-}
-</script>
+// 01 cream – hugging a gift
+pin('01-cream-gift', `
+  <rect width="1000" height="${H}" fill="#fbf6ef"/>
+  ${snow(1,70,'#eadfd2',.9,3,7)}
+  ${spark(170,FEET-640,16)}${spark(820,FEET-760,22)}${spark(860,FEET-300,12)}
+  ${ellie('gift',500,FEET,W)}`);
 
-<!-- 02 Hi there (pine, wave pose) -->
-<script>
-{
-const w = TALL ? 980 : 880, mb = TALL ? 190 : 160;
-pin('02-let-the-swap-begin','',`
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
-  <defs><radialGradient id="g2" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#2a8060"/><stop offset="1" stop-color="#174f3a"/></radialGradient></defs>
-  <rect width="1000" height="${H}" fill="url(#g2)"/>
-  ${dots(21,160,'#ffffff',0,H,.8)}
-  ${sparkles(22,14,'#f6d27a',0,H*.6,6,14)}
-  <path d="M0,${H-mb-40} C220,${H-mb-110} 420,${H-mb-60} 560,${H-mb-80} C760,${H-mb-110} 880,${H-mb-60} 1000,${H-mb-90} L1000,${H} L0,${H}Z" fill="#fbf6ef"/>
-</svg>
-${tree(-30,H-mb-290,320)}${tree(730,H-mb-280,310,true)}
-<div class="abs" style="top:${T+20}px;color:#fbf6ef">
-  <div class="eyebrow" style="color:var(--gold-l)">White Elephant 2026</div>
-  <div class="serif" style="font-size:84px;line-height:1.1;margin-top:28px;font-style:italic">let the</div>
-  <div class="serif" style="font-size:138px;line-height:.98">gift swap<br>begin!</div>
-</div>
-<div style="position:absolute;left:${530-w*CX.wave}px;bottom:${mb-40}px">${ellie('wave',w)}</div>
-<div class="bubble tr" style="left:40px;bottom:${mb+w*.86*.5}px">Hi there!</div>
-${foot(50,'var(--muted)')}`);
-}
-</script>
+// 02 sage – waving hello
+pin('02-sage-wave', `
+  ${grad('g2','#d9e8dc','#b8d3c0')}
+  ${snow(2,110,'#ffffff',.9,2.5,7)}
+  ${ellie('wave',520,FEET,W)}`);
 
-<!-- 03 How to play (cream, read pose) -->
-<script>
-{
-const steps=[
- ['Bring one wrapped gift','Agree on a price limit, like $25.'],
- ['Draw numbers','Your number sets your turn.'],
- ['Open a gift or steal one','Pick from the pile, or take an opened gift.'],
- ['Got robbed? Go again','Open a new gift or steal from someone else.'],
- ['3 steals and it’s locked','Player #1 gets one final swap at the end.']];
-const mw = TALL ? 470 : 360;
-pin('03-how-to-play','cream',`
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
-  <rect width="1000" height="20" fill="var(--red)"/>
-  <g fill="#fff">${Array.from({length:30},(_,i)=>`<rect x="${i*44-20}" y="0" width="18" height="20" transform="skewX(-35)"/>`).join('')}</g>
-</svg>
-<div class="abs" style="top:${TALL?250:100}px;padding:0 70px">
-  <div class="serif" style="font-size:66px;font-style:italic;color:var(--red);line-height:1">How to play</div>
-  <div class="serif" style="font-size:120px;line-height:1.02">White Elephant</div>
-  <div style="display:flex;flex-direction:column;gap:${TALL?22:16}px;margin-top:${TALL?50:36}px">
-   ${steps.map((s,i)=>`<div class="step"><b>${i+1}</b><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('')}
-  </div>
-</div>
-<div style="position:absolute;left:10px;bottom:${TALL?70:40}px">${ellie('read',mw)}</div>
-<div class="bubble tl" style="left:${mw*.62}px;bottom:${(TALL?70:40)+mw*.86*.92}px;font-size:${TALL?40:34}px">Here’s how!</div>
-<div class="foot" style="bottom:${TALL?110:70}px;left:auto;right:60px;color:var(--muted)">${head(38)}whiteelephantsgifts.com</div>`);
-}
-</script>
+// 03 blush pink – gift + tiny hearts
+{const R=rng(3);let hearts='';for(let i=0;i<14;i++){const x=80+R()*840,y=H*.35+R()*H*.5,k=.9+R()*1.2;
+ hearts+=`<path transform="translate(${x},${y}) scale(${k})" d="M0 6C-11-1-8-11 0-4C8-11 11-1 0 6Z" fill="#fff" opacity="${.6+R()*.4}"/>`}
+pin('03-blush-gift', `
+  ${grad('g3','#fbe6ea','#f5cdd6')}
+  ${snow(3,60,'#ffffff',.8,2,5)}
+  ${hearts}
+  ${ellie('gift',500,FEET,W)}`);}
 
-<!-- 04 Open or steal (red, thinking pose) -->
-<script>
-{
-const w = TALL ? 940 : 820, mb = TALL ? 170 : 140;
-pin('04-open-or-steal','',`
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
-  <defs><radialGradient id="g4" cx="50%" cy="35%" r="85%"><stop offset="0" stop-color="#c4304a"/><stop offset="1" stop-color="#7d1a2b"/></radialGradient></defs>
-  <rect width="1000" height="${H}" fill="url(#g4)"/>
-  ${dots(41,110,'#ffd9de',0,H,.5)}
-  ${sparkles(42,18,'#f6d27a',0,H,6,16)}
-  <ellipse cx="500" cy="${H-mb}" rx="560" ry="80" fill="#6c1424"/>
-</svg>
-<div class="abs" style="top:${T+20}px;color:#fbf6ef">
-  <div class="eyebrow" style="color:var(--gold-l)">The big White Elephant question</div>
-  <div class="serif" style="font-size:118px;line-height:1.02;margin-top:30px">Open a new gift…</div>
-  <div class="serif" style="font-size:118px;line-height:1.02;font-style:italic;color:var(--gold-l)">or steal one?</div>
-</div>
-<div style="position:absolute;left:${470-w*CX.thinkQ}px;bottom:${mb-30}px">${ellie('thinkQ',w)}</div>
-<svg viewBox="0 0 240 170" width="${TALL?400:340}" style="position:absolute;right:-10px;bottom:${mb-50}px">${ART.pile}</svg>
-${foot(48,'#fbe3e7')}`);
-}
-</script>
+// 04 starry night – Santa suit
+pin('04-night-santa', `
+  ${grad('g4','#16223a','#33507a')}
+  ${snow(4,170,'#fff6dc',.9,1.5,4.5)}
+  ${[[150,.36,18],[840,.43,13],[110,.62,10],[900,.6,20],[300,.5,8]].map(([x,f,r])=>spark(x,H*f,r,'#f6d27a')).join('')}
+  <path d="M0,${FEET-40} C260,${FEET-110} 520,${FEET-50} 720,${FEET-80} C860,${FEET-100} 940,${FEET-70} 1000,${FEET-80} L1000,${H} L0,${H}Z" fill="#eef3f8"/>
+  ${ellie('pro',520,FEET,W)}`);
 
-<!-- 05 Invitation (cream, card pose, candy-cane frame) -->
-<script>
-{
-const w = TALL ? 1000 : 780;
-pin('05-youre-invited','',`
-<div style="position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#b3263b 0 26px,#fff 26px 52px)"></div>
-<div class="cream" style="position:absolute;inset:34px;border-radius:40px"></div>
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">${sparkles(51,10,'#e0a33a',120,H*.55,8,16)}</svg>
-<div class="abs" style="top:${TALL?290:150}px">
-  <div class="eyebrow" style="color:var(--pine)">You’re invited to a</div>
-  <div class="serif" style="font-size:112px;line-height:1;margin-top:28px">White Elephant</div>
-  <div class="serif" style="font-size:170px;line-height:.95;font-style:italic;color:var(--red)">Party</div>
-  <div style="display:inline-flex;gap:18px;margin-top:34px;font:700 27px/1 var(--sans);color:var(--muted)">
-    <span>Bring a gift</span><span style="color:var(--gold)">✦</span><span>Steal a gift</span><span style="color:var(--gold)">✦</span><span>Keep the laughs</span></div>
-</div>
-<div style="position:absolute;left:${500-w*CX.card}px;bottom:${TALL?140:110}px">${ellie('card',w)}</div>
-<div class="bubble tl" style="left:${500+w*0.06}px;bottom:${(TALL?140:110)+w*.86*.9}px">Join us!</div>
-${foot(76,'var(--muted)')}`);
-}
-</script>
+// 05 red polka – holding the invitation
+pin('05-red-letter', `
+  <defs><pattern id="pd" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="9" fill="#fff" opacity=".22"/><circle cx="90" cy="90" r="9" fill="#fff" opacity=".22"/></pattern>
+  <radialGradient id="g5" cx="50%" cy="65%" r="75%"><stop offset="0" stop-color="#c63148"/><stop offset="1" stop-color="#9e1f33"/></radialGradient></defs>
+  <rect width="1000" height="${H}" fill="url(#g5)"/><rect width="1000" height="${H}" fill="url(#pd)"/>
+  ${ellie('card',500,FEET,W)}`);
 
-<!-- 06 Santa Ellie (night, pro pose) -->
-<script>
-{
-const w = TALL ? 960 : 840, mb = TALL ? 180 : 150;
-pin('06-ho-ho-hold-on','',`
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
-  <defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1411"/><stop offset="1" stop-color="#4a2f26"/></linearGradient></defs>
-  <rect width="1000" height="${H}" fill="url(#g6)"/>
-  ${dots(61,170,'#fff3d6',0,H,.8)}
-  ${sparkles(62,22,'#f6d27a',0,H*.7,5,13)}
-  ${garland(TALL?150:-10,46,['#b3263b','#f6d27a','#2f9a62','#fff3b0'],'rgba(246,210,122,.5)')}
-  <path d="M0,${H-mb-30} C250,${H-mb-90} 500,${H-mb-40} 700,${H-mb-70} C840,${H-mb-90} 930,${H-mb-60} 1000,${H-mb-70} L1000,${H} L0,${H}Z" fill="#fbf6ef"/>
-</svg>
-<div class="abs" style="top:${T+40}px;color:#fbf6ef">
-  <div class="serif" style="font-size:96px;line-height:1;font-style:italic;color:var(--gold-l)">Ho ho… hold on.</div>
-  <div class="serif" style="font-size:136px;line-height:1;margin-top:18px">That gift<br>is mine.</div>
-</div>
-<div style="position:absolute;left:${530-w*CX.pro}px;bottom:${mb-50}px">${ellie('pro',w)}</div>
-${foot(52,'var(--muted)')}`);
-}
-</script>
+// 06 icy blue – thinking in the snow
+pin('06-butter-think', `
+  ${grad('g6','#fbf1dc','#f3dcb4')}
+  ${snow(6,110,'#ffffff',1,2.5,7)}
+  <path d="M0,${FEET-50} C300,${FEET-100} 650,${FEET-60} 1000,${FEET-90} L1000,${H} L0,${H}Z" fill="#fffaf2"/>
+  ${tree(-30,FEET-250,300)}${tree(760,FEET-230,280,true)}
+  ${ellie('think',500,FEET,W*.96)}`);
 
-<!-- 07 Pattern (pine, Ellie heads) -->
-<script>
-{
-const R=rng(77);let tiles='';const step=170,cx=500,cy=H/2;
-for(let r=-1;r*step<H+step;r++)for(let c=-1;c<7;c++){
-  const x=c*step+(r%2?step/2:0),y=r*step+40;
-  if(Math.abs(x-cx)<370&&Math.abs(y-cy)<380)continue;
-  if(y>H-150&&Math.abs(x-cx)<330)continue;
-  if((r+c)%2===0) tiles+=`<g transform="translate(${x-46},${y-46}) rotate(${(R()-.5)*24},46,46) scale(1.45)">${ART.head}</g>`;
-  else{const k=[['#c8213a','#f6d27a'],['#f6d27a','#c8213a'],['#fbf6ef','#c8213a'],['#5aa0d8','#f6d27a']][Math.floor(R()*4)];
-    tiles+=`<g transform="translate(${x},${y}) rotate(${(R()-.5)*26})"><rect x="-30" y="-20" width="60" height="46" rx="5" fill="${k[0]}"/><rect x="-34" y="-30" width="68" height="14" rx="4" fill="${k[0]}" opacity=".85"/><rect x="-5" y="-30" width="10" height="56" fill="${k[1]}"/><path d="M0-30c-8-14-22-12-18-2 3 4 10 3 18 2zM0-30c8-14 22-12 18-2-3 4-10 3-18 2z" fill="${k[1]}"/></g>`}
-}
-pin('07-steal-swap-laugh','',`
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
-  <rect width="1000" height="${H}" fill="#1f6b4f"/>
-  ${dots(71,120,'#fff',0,H,.6)}
-  ${tiles}
-  <rect x="150" y="${cy-340}" width="700" height="680" rx="60" fill="#fbf6ef"/>
-  <rect x="176" y="${cy-314}" width="648" height="628" rx="42" fill="none" stroke="#e0a33a" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
-</svg>
-<div class="abs" style="top:${cy-270}px">
-  ${head(120)}
-  <div class="eyebrow" style="color:var(--pine);margin-top:14px">The White Elephant way</div>
-  <div class="serif" style="font-size:124px;line-height:.98;margin-top:22px">Steal.<br>Swap.<br><span style="font-style:italic;color:var(--red)">Laugh.</span></div>
-</div>
-${foot(56,'#fbf6ef')}`);
-}
-</script>
+// 09 peek-a-boo – Ellie peeking up from the bottom edge
+pin('09-peekaboo', `
+  ${grad('g9','#fbf6ef','#f6e3d6')}
+  ${snow(9,70,'#eadfd2',.9,3,7)}
+  ${spark(200,H*.5,18)}${spark(800,H*.44,24)}${spark(840,H*.6,12)}
+  ${(()=>{const w=SHORT?1800:2050,s=w/250;return `<svg x="${500-w*CX.gift}" y="${H-128*s}" width="${w}" height="${w*215/250}" viewBox="0 0 250 215" overflow="visible">${ART.gift}</svg>`})()}`);
 
-<!-- 08 Merry Swapmas (cream, three Ellies) -->
-<script>
-{
-const mb = TALL ? 170 : 140, s = TALL ? 1.4 : 1.25;
-pin('08-merry-swapmas','cream',`
-<svg class="layer" height="${H}" viewBox="0 0 1000 ${H}">
-  ${garland(TALL?150:-10)}
-  ${sparkles(81,9,'#e0a33a',200,H*.55,8,16)}
-  <ellipse cx="500" cy="${H-mb-6}" rx="560" ry="80" fill="#f1e7da"/>
-</svg>
-${tree(-90,H-mb-300*s,340*s)}${tree(760,H-mb-290*s,330*s,true)}
-<div class="abs" style="top:${T+30}px">
-  <div class="serif" style="font-size:156px;line-height:.95;color:var(--red)">Merry<br>Swapmas!</div>
-  <div style="font:600 32px/1.4 var(--sans);color:var(--muted);margin-top:28px">Love, Ellie &amp; the gift thieves</div>
-</div>
-<div style="position:absolute;left:${200-460*s*CX.wave}px;bottom:${mb-20}px">${ellie('wave',460*s)}</div>
-<div style="position:absolute;left:${805-460*s*CX.card}px;bottom:${mb-20}px">${ellie('card',460*s)}</div>
-<div style="position:absolute;left:${500-540*s*CX.gift}px;bottom:${mb-44}px">${ellie('gift',540*s)}</div>
-${foot(46,'var(--muted)')}`);
+// ---- Text versions: short English wishes placed between the lock-screen clock and Ellie ----
+// bottom of the text block sits just above Ellie's hat; top stays below ~28% of the screen.
+const HAT = FEET - W*215/250*0.93;
+function say(id,scene,{eb='',l1,l2='',c1,c2,ce,top=null}){
+  const style = top!==null ? `top:${top}px` : `bottom:${H-HAT+70}px`;
+  document.body.insertAdjacentHTML('beforeend',`<section class="pin" id="${id}" style="height:${H}px"><svg width="1000" height="${H}" viewBox="0 0 1000 ${H}">${SCENES[scene]}</svg>
+   <div class="say" style="${style}">${eb?`<div class="eb" style="color:${ce}">${eb}</div>`:''}<div class="l1" style="color:${c1}">${l1}</div>${l2?`<div class="l2" style="color:${c2}">${l2}</div>`:''}</div></section>`);
 }
+say('01-merry-christmas','01-cream-gift',{eb:'love, Ellie',l1:'Merry Christmas',c1:'#241a17',ce:'#b3263b'});
+say('02-the-gift-you-wanted','03-blush-gift',{eb:'White Elephant wish',l1:'May you get the gift',l2:'you really wanted.',c1:'#241a17',c2:'#b3263b',ce:'#b3263b'});
+say('03-no-steals-this-year','02-sage-wave',{eb:'good luck charm',l1:'Your gift stays yours.',l2:'No steals this year.',c1:'#1d3b2e',c2:'#1f6b4f',ce:'#b3263b'});
+say('04-happy-swapping','04-night-santa',{eb:'ho ho ho',l1:'Merry Christmas',l2:'& happy swapping!',c1:'#fbf6ef',c2:'#f6d27a',ce:'#f6d27a'});
+say('05-best-gift-coming','05-red-letter',{eb:'save this for gift luck',l1:'The best gift',l2:'is coming to you.',c1:'#fbf6ef',c2:'#f6d27a',ce:'#f6d27a'});
+say('06-manifesting','06-butter-think',{eb:'White Elephant mood',l1:'Manifesting',l2:'the best gift in the pile.',c1:'#3a2a1c',c2:'#b3263b',ce:'#1f6b4f'});
+say('07-gift-luck','09-peekaboo',{eb:'Ellie is wishing you',l1:'all the gift luck',l2:'this Christmas.',c1:'#241a17',c2:'#b3263b',ce:'#b3263b',top:Math.round(H*(SHORT?0.3:0.34))});
 </script>
-
 </body>
 </html>
