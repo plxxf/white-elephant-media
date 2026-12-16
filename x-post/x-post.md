@@ -10,14 +10,14 @@ Images (16:9, 3200×1800):
 
 > Hosting the White Elephant this year?
 >
-> Skip the paper numbers and the "who stole the candle?" fights.
+> Skip the paper numbers and "who stole the candle?" fights.
 >
 > 🎲 Fair turn order in one tap
 > 🎁 Gifts secret until opened
 > 🔒 Steal limits + final swap, tracked
 > 💻 In person or on Zoom
 >
-> Free for 15 players, no signup:
+> Free for up to 15, no signup:
 > whiteelephantsgifts.com
 
 ## Option B: shorter, punchier
